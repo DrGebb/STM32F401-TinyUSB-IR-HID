@@ -1,5 +1,7 @@
 # IR Remote → USB HID Keyboard
 
+[![License](https://img.shields.io/github/license/DrGebb/STM32F401-TinyUSB-IR-HID?style=flat-square)](LICENSE)
+
 STM32 firmware for controlling a PC with an NEC infrared remote via USB HID. Remote commands are translated into keyboard key presses, media controls, or key sequences.
 
 The project demonstrates low-level driver development, RTOS integration, and USB device stack implementation in a complete hardware-software project.
@@ -56,3 +58,32 @@ MAP(MUTE_BTN_BELOW, 0, s_mute),   // IR command, repeatable?, action
 ## Status
 
 Working on hardware: all buttons, key sequences, media keys and hold-to-repeat verified on a PC.
+
+---
+
+## License
+
+Copyright (c) 2026 DrGebb
+
+The original code in this repository (NEC IR decoder, keymap / action engine, RTX5 tasks, custom TinyUSB OSAL, USB descriptors, build configuration, and documentation) is released under the **MIT License** — see [**LICENSE**](LICENSE).
+
+### Third-party components
+
+| **Component** | **Source** | **License** |
+|---|---|---|
+| TinyUSB device stack | Vendored in `f401USB/USB_STM32/src/` | MIT (Ha Thach, tinyusb.org) |
+| CMSIS-Core | `ARM::CMSIS@6.2.0` | Apache-2.0 |
+| Keil RTX5 RTOS | `ARM::CMSIS-RTX@5.9.0` | Apache-2.0 |
+| STM32F4xx device headers & startup | `Keil::STM32F4xx_DFP@2.17.1` | Per-pack license (ST) |
+
+Vendored TinyUSB sources retain their upstream MIT license headers. When redistributing, keep those headers intact; a copy of the upstream TinyUSB `LICENSE` file kept alongside the vendored tree is appreciated.
+
+### Toolchain notice
+
+Built with Keil MDK v6 (Arm Compiler 6).
+
+Arm tools are free for **non-commercial** use under the MDK-Community edition; commercial use requires a paid Arm license:
+
+- [**Keil MDK**](https://www.keil.arm.com/keil-mdk)
+
+This notice covers the build tools only and does not affect the license of the code in this repository.
