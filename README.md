@@ -78,12 +78,27 @@ The original code in this repository (NEC IR decoder, keymap / action engine, RT
 
 Vendored TinyUSB sources retain their upstream MIT license headers. When redistributing, keep those headers intact; a copy of the upstream TinyUSB `LICENSE` file kept alongside the vendored tree is appreciated.
 
+## License
+
+Copyright (c) 2026 DrGebb
+
+My original code in this repository (NEC IR decoder, keymap / action engine, RTX5 tasks, CMSIS-RTOS2 OSAL for TinyUSB, build configuration, and documentation) is released under the **MIT License**, see [**LICENSE**](LICENSE).
+
+### Third-party components
+
+Third-party files remain under the licenses stated in their headers and are not relicensed:
+
+| Component | Source | License |
+|---|---|---|
+| TinyUSB device stack | Vendored in `f401USB/USB_STM32/` | MIT (Ha Thach and contributors) |
+| `dwc2_type.h` | Shipped with TinyUSB | BSD-3-Clause (STMicroelectronics) |
+| USB descriptors and `tusb_config.h` | Adapted from TinyUSB examples | MIT, original notices retained |
+| RTX5 and device configuration files | `f401USB/RTE/` | See file headers (Apache-2.0 / STMicroelectronics) |
+
+CMSIS Packs (`ARM::CMSIS`, `ARM::CMSIS-RTX`, `Keil::STM32F4xx_DFP`) are not included and are downloaded at build time under their own licenses.
+
 ### Toolchain notice
 
-Built with Keil MDK v6 (Arm Compiler 6).
+Built with Keil MDK v6 (CMSIS-Toolbox, Arm Compiler 6) under the MDK-Community (non-commercial) license. Commercial use of the Arm tools requires a paid license (MDK Essential / Professional), see [**Keil MDK**](https://www.keil.arm.com/keil-mdk).
 
-Arm tools are free for **non-commercial** use under the MDK-Community edition; commercial use requires a paid Arm license:
-
-- [**Keil MDK**](https://www.keil.arm.com/keil-mdk)
-
-This notice covers the build tools only and does not affect the license of the code in this repository.
+No prebuilt firmware is distributed. This notice covers the build tools only and does not affect the license of the code in this repository.
